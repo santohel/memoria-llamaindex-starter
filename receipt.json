@@ -1,0 +1,35 @@
+{
+  "type": "memoria-receipt",
+  "receipt_version": 1,
+  "memory_id": "mem-1beda9bcc0f5a641c3e7b9a267197df3",
+  "version": 1,
+  "status": "waiting_for_batch",
+  "status_detail": "Recorded. It goes into the next hourly batch (built a few minutes past each hour, UTC); call get_receipt after that for its proof.",
+  "signed_content": "memoria-memory-v1|{\"account\":\"susanto\",\"agent_id\":\"main\",\"confidence\":\"high\",\"created_at\":\"2026-12-27T14:27:15+00:00\",\"id\":\"mem-1beda9bcc0f5a641c3e7b9a267197df3\",\"note\":\"Decision: the staging deploy freeze starts Friday 16:00 UTC, and the release manager is Priya.\",\"project\":\"memoria-llamaindex-starter\",\"reason\":\"Agreed in the release planning session; saved by the Memoria LlamaIndex starter cross-run demo.\",\"source\":\"https://github.com/santohel/memoria-llamaindex-starter\",\"topic\":\"demo/release-planning\",\"updated_at\":null,\"updated_by\":null}",
+  "content_sha256": "38909c4be920e7ae7f4d2b354674ff1ab46ee57fd86401cedc74c1b4a5ac904a",
+  "server_signature": {
+    "algorithm": "ed25519",
+    "signed_by": "susanto/main",
+    "public_key": "6RAGqBspTpFfaotJvoGzpL6YLvaUh1dVG5NFhagrgls",
+    "signature": "X5uGzIzMrMxNwiCfIYXL4G95o_GBYD7WZw27uG4RZvakWjLhHawhkWsjry-1Ve39I0AJguRKg0UxCRHQ298DAw",
+    "signed_at": "2026-12-27T14:27:15+00:00"
+  },
+  "wallet_signature": null,
+  "leaf": {
+    "salt": "0x1a3171e8cc605265e1be5f7fb8389883423a40f2161075460594436adf9580ba",
+    "data": {
+      "v": 1,
+      "seq": null,
+      "kind": "version",
+      "memory_id": "mem-1beda9bcc0f5a641c3e7b9a267197df3",
+      "version": 1,
+      "at": "2026-12-27T14:27:15+00:00",
+      "content_sha256": "38909c4be920e7ae7f4d2b354674ff1ab46ee57fd86401cedc74c1b4a5ac904a",
+      "server_signature": "x5ugzizmrmxnwicfiyxl4g95o_gbyd7wzw27ug4rzvakwjlhhawhkwsjry-1ve39i0ajgurkg0uxcrhq298daw",
+      "wallet_signature": ""
+    },
+    "hash": null
+  },
+  "anchor": null,
+  "how_to_verify": "Keep this receipt. Check it without Memoria with `python receipts.py verify <file>` or `memoria-agent receipt verify <file>`: the content hash, the signatures, the leaf, the Merkle proof and the root on chain."
+}
