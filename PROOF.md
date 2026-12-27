@@ -47,11 +47,29 @@ Check it without trusting Memoria or this repo:
 npx memoria-agent receipt verify receipt.json
 ```
 
-Independently checked at capture time: the SHA-256 of `signed_content`
+Independently checked: the SHA-256 of `signed_content`
+(`38909c4be920e7ae7f4d2b354674ff1ab46ee57fd86401cedc74c1b4a5ac904a`)
 matches `content_sha256`, and the Ed25519 server signature over
-`signed_content` verifies against the receipt public key. The receipt
-was captured with status `waiting_for_batch`; the hourly Merkle batch
-adds the proof and chain anchor, after which `get_receipt` returns the
-anchored version.
+`signed_content` verifies against the receipt public key.
+
+The receipt is now anchored. The hourly Merkle batch that included
+this memory was batch 19 (sequence 187, the only entry in the batch),
+so the Merkle proof is empty and the leaf hash is the batch root:
+
+- Status: `anchored`
+- Batch: 19 (first_seq 187, last_seq 187, count 1, index 0)
+- Merkle root / leaf hash:
+  `0xcdb706cdc2542aba398002b92e9e1eea096a185f8f220992b7cc375899ad59b8`
+- Previous root:
+  `0xa76f94f5fd872a150dd1cd1adfd691f904d9930a612e2c772b2050dc9d981770`
+- Merkle proof: `[]` (single-entry batch; leaf hash equals the root,
+  checked locally)
+- Anchor network: Robinhood Chain (chain_id 4663)
+- Anchor contract: `0x5448de534d32f4db91cbada42b6971290e9298aa`
+- Anchor transaction:
+  `0xd9038d9fa2d85d5377ee6059054ea34bf23a680fc4e450678ad9bc2fb619c2d5`
+  (block 147737551)
+- Explorer:
+  https://robinhoodchain.blockscout.com/tx/0xd9038d9fa2d85d5377ee6059054ea34bf23a680fc4e450678ad9bc2fb619c2d5
 
 AI-assisted work, disclosed.

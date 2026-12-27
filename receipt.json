@@ -3,8 +3,8 @@
   "receipt_version": 1,
   "memory_id": "mem-1beda9bcc0f5a641c3e7b9a267197df3",
   "version": 1,
-  "status": "waiting_for_batch",
-  "status_detail": "Recorded. It goes into the next hourly batch (built a few minutes past each hour, UTC); call get_receipt after that for its proof.",
+  "status": "anchored",
+  "status_detail": "On chain: the batch's Merkle root is posted in the transaction below.",
   "signed_content": "memoria-memory-v1|{\"account\":\"susanto\",\"agent_id\":\"main\",\"confidence\":\"high\",\"created_at\":\"2026-12-27T14:27:15+00:00\",\"id\":\"mem-1beda9bcc0f5a641c3e7b9a267197df3\",\"note\":\"Decision: the staging deploy freeze starts Friday 16:00 UTC, and the release manager is Priya.\",\"project\":\"memoria-llamaindex-starter\",\"reason\":\"Agreed in the release planning session; saved by the Memoria LlamaIndex starter cross-run demo.\",\"source\":\"https://github.com/santohel/memoria-llamaindex-starter\",\"topic\":\"demo/release-planning\",\"updated_at\":null,\"updated_by\":null}",
   "content_sha256": "38909c4be920e7ae7f4d2b354674ff1ab46ee57fd86401cedc74c1b4a5ac904a",
   "server_signature": {
@@ -19,7 +19,7 @@
     "salt": "0x1a3171e8cc605265e1be5f7fb8389883423a40f2161075460594436adf9580ba",
     "data": {
       "v": 1,
-      "seq": null,
+      "seq": 187,
       "kind": "version",
       "memory_id": "mem-1beda9bcc0f5a641c3e7b9a267197df3",
       "version": 1,
@@ -28,8 +28,29 @@
       "server_signature": "x5ugzizmrmxnwicfiyxl4g95o_gbyd7wzw27ug4rzvakwjlhhawhkwsjry-1ve39i0ajgurkg0uxcrhq298daw",
       "wallet_signature": ""
     },
-    "hash": null
+    "hash": "0xcdb706cdc2542aba398002b92e9e1eea096a185f8f220992b7cc375899ad59b8"
   },
-  "anchor": null,
+  "anchor": {
+    "batch": 19,
+    "root": "0xcdb706cdc2542aba398002b92e9e1eea096a185f8f220992b7cc375899ad59b8",
+    "previous_root": "0xa76f94f5fd872a150dd1cd1adfd691f904d9930a612e2c772b2050dc9d981770",
+    "first_seq": 187,
+    "last_seq": 187,
+    "count": 1,
+    "index": 0,
+    "proof": [],
+    "posts": [
+      {
+        "network": "robinhood",
+        "label": "Robinhood Chain",
+        "chain_id": 4663,
+        "contract": "0x5448de534d32f4db91cbada42b6971290e9298aa",
+        "status": "posted",
+        "tx": "0xd9038d9fa2d85d5377ee6059054ea34bf23a680fc4e450678ad9bc2fb619c2d5",
+        "block": 147737551,
+        "explorer": "https://robinhoodchain.blockscout.com/tx/0xd9038d9fa2d85d5377ee6059054ea34bf23a680fc4e450678ad9bc2fb619c2d5"
+      }
+    ]
+  },
   "how_to_verify": "Keep this receipt. Check it without Memoria with `python receipts.py verify <file>` or `memoria-agent receipt verify <file>`: the content hash, the signatures, the leaf, the Merkle proof and the root on chain."
 }
